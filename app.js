@@ -10,11 +10,11 @@ const CONFIG = {
   senderSignature: "Seni çok seven...",
   // Kendi MP3/WAV dosyanı eklersen (ör: "elifsu-sarki.mp3") buraya yazabilirsin.
   // Boş bırakırsan tarayıcıda canlı çalan yumuşak beste devreye girer.
-  customAudioUrl: "",
+  customAudioUrl: "elifsu-sarki.mp3",
 
   songTitle: "Elifsu (Pop Mix ✨)",
-  songSubtitle: "Sana Özel Türkçe Pop • 110 BPM",
-  songDuration: 96,
+  songSubtitle: "Sana Özel Türkçe Pop • Stüdyo Mix",
+  songDuration: 191,
 
   lyrics: [
     {
@@ -22,11 +22,12 @@ const CONFIG = {
       time: 0,
       text:
         "Işıklar yansın, ritim başlasın...\n" +
-        "Bu şarkı sadece senin için çalıyor, Elifsu!",
+        "Bu şarkı sadece senin için çalıyor...\n" +
+        "Elifsu!",
     },
     {
       label: "Kıta 1",
-      time: 8,
+      time: 19,
       text:
         "Gece iner şehre, telefonum parlar,\n" +
         "Bir mesajın yeter, bütün dertler kayar.\n" +
@@ -34,8 +35,17 @@ const CONFIG = {
         "Elifsu deyince kalbim tempo tutuyor.",
     },
     {
+      label: "Ön Nakarat ✨",
+      time: 37,
+      text:
+        "Bir bakışın yeter, aklım başka yerde,\n" +
+        "Yanımda olunca her şey güzel bir perde.\n" +
+        "Adını söylesem içim kıpır kıpır,\n" +
+        "Bu akşam bizim, hadi dünya biraz dursun!",
+    },
+    {
       label: "Nakarat 🔥",
-      time: 24,
+      time: 56,
       text:
         "Elifsu, iyi ki geldin, ritmimi buldum seninle!\n" +
         "En sıradan akşam bile dönüyor festival rengine.\n" +
@@ -44,7 +54,7 @@ const CONFIG = {
     },
     {
       label: "Kıta 2 • Tatlı & Komik",
-      time: 40,
+      time: 82,
       text:
         "Bazen minik inatlaşırsın, sonra haklı çıkarsın,\n" +
         "Ben \"tamam\" derim gülüp, zaten kalbimi almışsın.\n" +
@@ -52,8 +62,26 @@ const CONFIG = {
         "\"Ne yesek?\" diye düşünsek de kazanan hep ilk plan!",
     },
     {
-      label: "Köprü",
-      time: 56,
+      label: "Ön Nakarat ✨",
+      time: 100,
+      text:
+        "Bir bakışın yeter, aklım başka yerde,\n" +
+        "Yanımda olunca her şey güzel bir perde.\n" +
+        "Adını söylesem içim kıpır kıpır,\n" +
+        "Bu akşam bizim, hadi dünya biraz dursun!",
+    },
+    {
+      label: "Nakarat 🔥",
+      time: 118,
+      text:
+        "Elifsu, iyi ki geldin, ritmimi buldum seninle!\n" +
+        "En sıradan akşam bile dönüyor festival rengine.\n" +
+        "Gülüşün bana bahar, sesin en güzel melodi,\n" +
+        "Dünya dursa da olur, tut yeter ki ellerimi!",
+    },
+    {
+      label: "Köprü 💫",
+      time: 136,
       text:
         "Ne kadar yorulursan yorul, yaslan bana çekinmeden,\n" +
         "Bütün fırtınalar geçer, ben buradayım gitmeden.\n" +
@@ -61,13 +89,14 @@ const CONFIG = {
         "En güzel şarkı senmişsin, bak gözlerime...",
     },
     {
-      label: "Final Nakarat • Kapanış",
-      time: 72,
+      label: "Final Nakarat & Kapanış ❤️",
+      time: 154,
       text:
-        "Elifsu, iyi ki varsın, hep böyle parla olur mu!\n" +
+        "Elifsu, iyi ki varsın, hep böyle parla olur mu?\n" +
         "Neşeni hiç kaybetme, kalbin hep huzurla dolsun.\n" +
         "Biraz romantik, biraz komik, fazlasıyla sen...\n" +
-        "Son nota susar ama bu sevgi hiç bitmez, Elifsu!",
+        "Son nota susar ama bu sevgi hiç bitmez, Elifsu!\n" +
+        "(Elifsu... İyi ki varsın... Bu akşam, yarın hep sen!)",
     },
   ],
 
