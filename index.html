@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f0a1a" />
+  <title>İyi Ki Varsın, Elifsu ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-screen twinkling starfield & confetti canvases -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Intro Gate Overlay -->
+  <div id="intro-gate" class="intro-gate" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-card">
+      <div class="intro-envelope" aria-hidden="true">
+        <div class="intro-env-back"></div>
+        <div class="intro-env-paper">
+          <span>Elifsu</span>
+        </div>
+        <div class="intro-env-front"></div>
+        <div class="intro-env-flap"></div>
+        <div class="wax-seal">
+          <span>E</span>
+        </div>
+      </div>
+      <p class="intro-kicker">Sana özel hazırlandı</p>
+      <h1 id="intro-title" class="intro-title">Elifsu için küçük bir sürpriz...</h1>
+      <p class="intro-subtitle">Sesi biraz açabilirsin ✨</p>
+      <div class="intro-actions">
+        <button id="open-surprise-btn" class="btn btn-primary btn-glow" type="button">
+          Sürprizi Aç 💌
+        </button>
+        <button id="open-quiet-btn" class="btn-link" type="button">
+          Sessiz devam et
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="page-wrapper" id="main-content">
+    <!-- Hero Section -->
+    <header id="hero" class="hero section">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <span class="badge-pill reveal">Sadece Elifsu'ya Özel ✨</span>
+        <h1 class="hero-title reveal">
+          İyi Ki Varsın,<br />
+          <span class="accent-script" id="hero-name">Elifsu</span>
+        </h1>
+        <p class="hero-subtitle reveal">
+          Biraz romantik, biraz komik, fazlasıyla sen. Aşağı kaydırdıkça küçük sürprizler seni bekliyor.
+        </p>
+
+        <nav class="quick-nav reveal" aria-label="Bölüm kısayolları">
+          <a href="#song" class="nav-pill">Şarkın 🎵</a>
+          <a href="#constellation" class="nav-pill">Yıldızlar ✨</a>
+          <a href="#envelopes" class="nav-pill">Zarflar 💌</a>
+          <a href="#jar" class="nav-pill">Kavanoz 🫙</a>
+          <a href="#wheel" class="nav-pill">Date Çarkı 🎡</a>
+          <a href="#fun" class="nav-pill">Mini Test 😂</a>
+          <a href="#coupons" class="nav-pill">Kuponlar 🎟️</a>
+        </nav>
+
+        <a href="#song" class="scroll-hint" aria-label="Şarkıya kaydır">
+          <span class="scroll-mouse"></span>
+          <span>Aşağı kaydır</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Song & Lyrics Section -->
+    <section id="song" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Sadece Senin Adına</span>
+          <h2 class="section-title">Elifsu'ya Özel Şarkı</h2>
+          <p class="section-desc">
+            Plağı döndür, arkana yaslan ve senin için yazılmış satırları takip et. Bir dizeye dokunarak o ana atlayabilirsin.
+          </p>
+        </div>
+
+        <div class="song-layout reveal">
+          <!-- Vinyl Player Card -->
+          <div class="glass-card player-card">
+            <div class="vinyl-stage" aria-hidden="true">
+              <div class="vinyl-disc" id="vinyl-disc">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-label">
+                  <span class="vinyl-label-small">Sana Özel</span>
+                  <span class="vinyl-label-name" id="vinyl-name">Elifsu</span>
+                  <span class="vinyl-hole"></span>
+                </div>
+              </div>
+              <div class="tonearm" id="tonearm"></div>
+            </div>
+
+            <div class="track-meta">
+              <h3 class="track-title" id="track-title">Elifsu (Sana Özel)</h3>
+              <p class="track-artist" id="track-artist">Gece Gökyüzü Akustik • Özel Beste</p>
+            </div>
+
+            <div class="player-progress">
+              <input
+                type="range"
+                id="seek-bar"
+                class="range-slider"
+                min="0"
+                max="96"
+                step="0.1"
+                value="0"
+                aria-label="Şarkı ilerleme çubuğu"
+              />
+              <div class="time-row">
+                <span id="current-time">0:00</span>
+                <span id="total-time">1:36</span>
+              </div>
+            </div>
+
+            <div class="player-controls">
+              <button
+                id="restart-btn"
+                class="icon-btn"
+                type="button"
+                aria-label="Şarkıyı başa sar"
+                title="Başa sar"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="1 4 1 10 7 10"></polyline>
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+              </button>
+
+              <button
+                id="play-pause-btn"
+                class="play-btn"
+                type="button"
+                aria-label="Şarkıyı çal veya duraklat"
+              >
+                <svg id="play-icon" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+                  <polygon points="7,4 20,12 7,20"></polygon>
+                </svg>
+                <svg id="pause-icon" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" class="hidden" aria-hidden="true">
+                  <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                  <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                </svg>
+              </button>
+
+              <div class="volume-wrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <input
+                  type="range"
+                  id="volume-bar"
+                  class="range-slider volume-slider"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value="0.72"
+                  aria-label="Ses düzeyi"
+                />
+              </div>
+            </div>
+
+            <div class="player-footer-note">
+              <span class="audio-mode-dot" aria-hidden="true"></span>
+              <span id="audio-mode-label">Modern Türkçe Pop altyapı • Tarayıcıda canlı çalar</span>
+            </div>
+          </div>
+
+          <!-- Synchronized Lyrics Card -->
+          <div class="glass-card lyrics-card">
+            <div class="lyrics-header">
+              <div>
+                <h3>Şarkı Sözleri</h3>
+                <p class="lyrics-sub">Çalarken aktif kıta kendiliğinden parlar ✨</p>
+              </div>
+              <div class="lyrics-actions">
+                <button id="copy-lyrics-btn" class="btn btn-soft btn-sm" type="button">
+                  Şarkı Sözlerini Kopyala 📋
+                </button>
+              </div>
+            </div>
+            <div id="lyrics-container" class="lyrics-container" role="region" aria-label="Şarkı sözleri"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Elifsu Constellation Section -->
+    <section id="constellation" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Gökyüzündeki İsim</span>
+          <h2 class="section-title">Elifsu Takımyıldızı</h2>
+          <p class="section-desc">
+            Her yıldıza tek tek dokun; hem sesi çalsın hem de adının harflerinde saklı küçük cümleler açılsın.
+          </p>
+        </div>
+
+        <div class="glass-card constellation-card reveal">
+          <div class="constellation-stage" id="constellation-stage">
+            <svg id="constellation-svg" class="constellation-svg" viewBox="0 0 1000 320" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="constellation-stars" class="constellation-stars"></div>
+          </div>
+
+          <div class="constellation-info">
+            <div id="constellation-message" class="constellation-message">
+              <span id="constellation-letter-badge" class="note-badge">Başlamak İçin</span>
+              <p id="constellation-text">İlk yıldıza dokunarak Elifsu takımyıldızını yakmaya başla ✨</p>
+            </div>
+
+            <div class="constellation-meta">
+              <span id="constellation-counter" class="jar-counter">0 / 6 yıldız yakıldı</span>
+              <button id="light-all-stars-btn" class="btn-link" type="button">
+                Hepsini Yak ✨
+              </button>
+            </div>
+          </div>
+
+          <div id="constellation-finale" class="constellation-finale hidden" aria-live="polite">
+            <span class="celeb-badge">Takımyıldızı Tamamlandı ✓</span>
+            <p>
+              Bütün yıldızları birleştirdin — gökyüzümün en parlak adı hep sensin, Elifsu! ✨
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open When Envelopes Section -->
+    <section id="envelopes" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Küçük Mektup Kutusu</span>
+          <h2 class="section-title">Ne Zaman Açmalısın?</h2>
+          <p class="section-desc">
+            Her anın için ayrı bir not bıraktım. Hangisine ihtiyacın varsa kapağını aç, oku ve gülümse.
+          </p>
+        </div>
+
+        <div id="envelopes-grid" class="envelopes-grid reveal"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Jar Section -->
+    <section id="jar" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Rastgele Mutluluk</span>
+          <h2 class="section-title">Elifsu Kavanozu</h2>
+          <p class="section-desc">
+            İçinde 20 tane tatlı ve komik not saklı. Kavanoza dokun, bakalım bugün şansına ne çıkacak?
+          </p>
+        </div>
+
+        <div class="jar-card glass-card reveal">
+          <div class="jar-filters" role="group" aria-label="Not kategorisi seçimi">
+            <button class="filter-pill active" type="button" data-filter="all">Karışık 🎲</button>
+            <button class="filter-pill" type="button" data-filter="romantic">Romantik 💖</button>
+            <button class="filter-pill" type="button" data-filter="funny">Komik 😂</button>
+          </div>
+
+          <div class="jar-stage">
+            <button id="jar-btn" class="jar-button" type="button" aria-label="Kavanozdan not çek">
+              <div class="jar-illustration" id="jar-illustration">
+                <div class="jar-lid">
+                  <div class="jar-ribbon"></div>
+                </div>
+                <div class="jar-neck"></div>
+                <div class="jar-body">
+                  <div class="jar-shine"></div>
+                  <div class="jar-notes-pile" aria-hidden="true">
+                    <span class="note-slip s1"></span>
+                    <span class="note-slip s2"></span>
+                    <span class="note-slip s3"></span>
+                    <span class="note-slip s4"></span>
+                    <span class="note-slip s5"></span>
+                    <span class="note-slip s6"></span>
+                    <span class="note-slip s7"></span>
+                    <span class="note-slip s8"></span>
+                    <span class="note-slip s9"></span>
+                  </div>
+                  <div class="jar-tag">
+                    <span>Elifsu</span>
+                    <small>✨</small>
+                  </div>
+                </div>
+              </div>
+              <span class="jar-tap-hint">Kavanoza dokun!</span>
+            </button>
+
+            <div class="jar-output">
+              <div id="jar-note-card" class="jar-note-card empty">
+                <span id="jar-note-badge" class="note-badge">Hazır</span>
+                <p id="jar-note-text" class="jar-note-text">
+                  İlk notunu çekmek için kavanoza ya da aşağıdaki butona bas ✨
+                </p>
+              </div>
+              <div class="jar-actions">
+                <button id="draw-note-btn" class="btn btn-primary" type="button">
+                  Bir Not Çek ✨
+                </button>
+                <span id="jar-counter" class="jar-counter">0 / 20 keşfedildi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Date Wheel Section -->
+    <section id="wheel" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Kararsız Kaldığımız Anlar İçin</span>
+          <h2 class="section-title">Bugün Ne Yapsak? Çarkı</h2>
+          <p class="section-desc">
+            "Fark etmez" deyip 45 dakika düşünmeye son! Çarkı çevir, kaderimize bakalım.
+          </p>
+        </div>
+
+        <div class="glass-card wheel-card reveal">
+          <div class="wheel-layout">
+            <div class="wheel-stage">
+              <div class="wheel-pointer" aria-hidden="true"></div>
+              <canvas id="date-wheel-canvas" width="380" height="380" aria-label="Date çarkı"></canvas>
+              <button id="spin-hub-btn" class="wheel-hub" type="button" aria-label="Çarkı çevir">
+                <span>Çevir</span>
+              </button>
+            </div>
+
+            <div class="wheel-result-panel">
+              <span class="section-eyebrow">Çıkan Plan</span>
+              <div id="wheel-result-card" class="wheel-result-card">
+                <div id="wheel-result-emoji" class="wheel-result-emoji">🎡</div>
+                <h3 id="wheel-result-title" class="wheel-result-title">Hazırsan çarkı çevir!</h3>
+                <p id="wheel-result-desc" class="wheel-result-desc">
+                  Birbirinden tatlı ve eğlenceli 8 buluşma fikri seni bekliyor.
+                </p>
+              </div>
+
+              <div class="wheel-actions">
+                <button id="spin-wheel-btn" class="btn btn-primary btn-glow" type="button">
+                  Çarkı Çevir 🎡
+                </button>
+                <a
+                  id="wheel-whatsapp-btn"
+                  class="btn btn-soft hidden"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Sonucu WhatsApp'tan At 💬
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz + Dodging Button Section -->
+    <section id="fun" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Eğlence Zamanı</span>
+          <h2 class="section-title">Mini Test & Küçük Şaka</h2>
+          <p class="section-desc">
+            Biraz ciddi sorular, biraz da tamamen masum tuzaklar... Hazırsan başlayalım!
+          </p>
+        </div>
+
+        <div class="fun-grid">
+          <!-- Part A: Quiz -->
+          <div class="glass-card quiz-card reveal">
+            <div class="card-top-row">
+              <span class="section-eyebrow">Bölüm 1</span>
+              <span id="quiz-progress-label" class="pill-muted">Soru 1 / 4</span>
+            </div>
+            <h3 class="fun-card-title">Elifsu'yu & Bizi Tanıma Testi</h3>
+
+            <div id="quiz-body">
+              <p id="quiz-question" class="quiz-question"></p>
+              <div id="quiz-options" class="quiz-options"></div>
+              <div id="quiz-feedback" class="quiz-feedback hidden" aria-live="polite"></div>
+              <div class="quiz-controls">
+                <button id="quiz-next-btn" class="btn btn-primary btn-sm hidden" type="button">
+                  Sonraki Soru →
+                </button>
+              </div>
+            </div>
+
+            <div id="quiz-result" class="quiz-result hidden">
+              <div class="result-emoji" id="quiz-result-emoji">🏆</div>
+              <h4 id="quiz-result-title">Harikasın Elifsu!</h4>
+              <p id="quiz-result-text"></p>
+              <button id="quiz-retry-btn" class="btn btn-soft btn-sm" type="button">
+                Tekrar Oyna 🔄
+              </button>
+            </div>
+          </div>
+
+          <!-- Part B: Dodging Button -->
+          <div class="glass-card dodge-card reveal">
+            <div class="card-top-row">
+              <span class="section-eyebrow">Bölüm 2</span>
+              <span class="pill-muted">Dürüst Cevap</span>
+            </div>
+            <h3 class="fun-card-title dodge-question" id="dodge-question">
+              Beni hep böyle sevmeye devam edecek misin, Elifsu?
+            </h3>
+            <p class="dodge-taunt" id="dodge-taunt">
+              Seçimini dikkatli yap, biri biraz utangaç olabilir 👀
+            </p>
+
+            <div class="dodge-arena" id="dodge-arena">
+              <button id="yes-btn" class="btn btn-primary yes-btn" type="button">
+                Evet tabii ki! 💖
+              </button>
+              <button id="no-btn" class="btn btn-ghost no-btn" type="button">
+                Hayır 😜
+              </button>
+            </div>
+
+            <div id="yes-celebration" class="yes-celebration hidden" aria-live="polite">
+              <span class="celeb-badge">Doğru cevap onaylandı ✓</span>
+              <p>
+                Zaten başka bir ihtimal yoktu Elifsu! İyi ki varsın, kalbimin en güzel yerinde hep sen varsın. 💖
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Love Coupons Section -->
+    <section id="coupons" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Hemen Geçerli</span>
+          <h2 class="section-title">Elifsu'ya Özel Aşk Kuponları</h2>
+          <p class="section-desc">
+            İstediğin zaman kullanabileceğin, ekran görüntüsü alıp direkt devreye sokabileceğin kuponlar.
+          </p>
+        </div>
+
+        <div id="coupons-grid" class="coupons-grid reveal"></div>
+
+        <div class="coupons-footer reveal">
+          <span id="coupons-status">6 kupondan 0 tanesi kullanıldı</span>
+          <button id="reset-coupons-btn" class="btn-link" type="button">
+            Kuponları Yenile
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Finale Section -->
+    <section id="finale" class="section finale-section">
+      <div class="container">
+        <div class="glass-card finale-card reveal">
+          <span class="finale-sparkle" aria-hidden="true">✨</span>
+          <h2 class="finale-title">Küçük bir sayfa, büyük bir sevgi...</h2>
+          <p class="finale-text" id="finale-text">
+            Hayatın koşturmacasında ne kadar yorulursan yorul, bil ki bir yerlerde senin gülüşünle günü aydınlanan biri var. Bazen şaka yapıp güldüren, bazen durup uzun uzun hayran kalan, ama her zaman yanında olmak isteyen biri... İyi ki karşıma çıktın, iyi ki varsın Elifsu.
+          </p>
+          <p class="finale-signature" id="finale-signature">Seni çok seven...</p>
+          <div class="finale-actions">
+            <button id="finale-confetti-btn" class="btn btn-primary btn-glow" type="button">
+              Konfeti Patlat 🎉
+            </button>
+            <a
+              id="finale-whatsapp-btn"
+              class="btn btn-soft"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Bana Mesaj At 💬
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Elifsu için özenle hazırlandı • <span id="footer-year"></span> 💖</p>
+    </footer>
+  </main>
+
+  <!-- Letter Modal -->
+  <div id="letter-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button id="modal-close-btn" class="modal-close" type="button" aria-label="Mektubu kapat">
+        ×
+      </button>
+      <div class="letter-paper">
+        <div class="letter-stamp" id="modal-icon" aria-hidden="true">💌</div>
+        <p class="letter-kicker" id="modal-kicker">Küçük bir not</p>
+        <h3 id="modal-title" class="letter-title"></h3>
+        <div id="modal-body" class="letter-body"></div>
+        <p id="modal-signature" class="letter-signature"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Sticky Music Pill -->
+  <button id="floating-music-pill" class="floating-pill" type="button" aria-label="Müziği çal veya duraklat">
+    <span class="pill-eq" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+    <span id="floating-pill-text">Elifsu • Çal</span>
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
