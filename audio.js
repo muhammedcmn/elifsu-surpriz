@@ -94,7 +94,7 @@
 
     _initCustomAudio() {
       const audio = new Audio(this.customUrl);
-      audio.preload = "metadata";
+      audio.preload = "auto";
       audio.volume = this.volume;
 
       audio.addEventListener("loadedmetadata", () => {
@@ -199,7 +199,7 @@
 
     getModeLabel() {
       return this.useCustomAudio
-        ? "Özel yüklenmiş pop şarkı dosyası"
+        ? "Elifsu'ya özel Türkçe Pop şarkı • Stüdyo mix"
         : "Modern Türkçe Pop altyapı • Tarayıcıda canlı çalar";
     }
 
@@ -289,7 +289,11 @@
       const target = Math.max(0, Math.min(duration, Number(seconds) || 0));
 
       if (this.useCustomAudio && this.audioEl) {
-        this.audioEl.currentTime = target;
+        try {
+          this.audioEl.currentTime = target;
+        } catch {
+          // metadata henüz yüklenmediyse sessizce geç
+        }
         this.position = target;
         this.onUpdate(target, duration);
         return;
